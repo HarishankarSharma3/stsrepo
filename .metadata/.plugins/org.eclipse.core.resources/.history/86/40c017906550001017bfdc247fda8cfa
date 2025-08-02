@@ -1,0 +1,5 @@
+package CodewithHarry.moduless;
+
+public enum RoleType {
+
+}

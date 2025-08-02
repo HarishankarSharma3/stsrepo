@@ -1,0 +1,25 @@
+package CodewithHarry.moduless;
+
+@Entity
+public class OfficeFile {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    private String title;
+    private String status; // "Draft", "Under Review", "Approved", etc.
+    
+    @ElementCollection
+    private List<String> attachments; // Stores file paths or references
+    
+    @ManyToOne
+    private User assignedTo;
+    
+    @ManyToOne
+    private User createdBy;
+    
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+    
+    // Getters and setters
+}

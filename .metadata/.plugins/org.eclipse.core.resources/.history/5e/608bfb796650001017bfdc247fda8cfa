@@ -1,0 +1,28 @@
+package CodewithHarry.moduless;
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+
+@Entity
+public class AuditLog {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @ManyToOne
+    private User user;
+    
+    private String action; // e.g., "LOGIN", "FILE_UPDATE", "APPROVAL"
+    private String entityType; // e.g., "OfficeFile", "User"
+    private Long entityId;
+    
+    private LocalDateTime timestamp;
+    private String details;
+    
+    // Getters and setters
+}

@@ -1,0 +1,64 @@
+package CodewithHarry.service;
+@Service
+public class UserService {
+    @Autowired
+    private UserRepository userRepository;
+    
+    @Autowired
+    private RoleRepository roleRepository;
+    
+    @Autowired
+    private PasswordEncoder encoder;
+    
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+    
+    public User getUserById(Long id) {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+    }
+    
+    public User createUser(UserRequest userRequest) {
+        if (userRepository.existsByUsername(userRequest.getUsername())) {
+            throw new BadRequestException("Username is already taken");
+        }
+        
+        if (userRepository.existsByEmail(userRequest.getEmail())) {
+            throw new BadRequestException("Email is already in use");
+        }
+        
+        User user = new User();
+        user.setUsername(userRequest.getUsername());
+        user.setEmail(userRequest.getEmail());
+        user.setPassword(encoder.encode(userRequest.getPassword()));
+        
+        Set<String> strRoles = userRequest.getRoles();
+        Set<Role> roles = new HashSet<>();
+        
+        if (strRoles == null) {
+            Role userRole = roleRepository.findByName(ERole.ROLE_OFFICER)
+                    .orElseThrow(() -> new RuntimeException("Error: Role is not found."));
+            roles.add(userRole);
+        } else {
+            strRoles.forEach(role -> {
+                switch (role) {
+                    case "admin":
+                        Role adminRole = roleRepository.findByName(ERole.ROLE_ADMIN)
+                                .orElseThrow(() -> new RuntimeException("Error: Role is not found."));
+                        roles.add(adminRole);
+                        break;
+                    default:
+                        Role officerRole = roleRepository.findByName(ERole.ROLE_OFFICER)
+                                .orElseThrow(() -> new RuntimeException("Error: Role is not found."));
+                        roles.add(officerRole);
+                }
+            });
+        }
+        
+        user.setRoles(roles);
+        return userRepository.save(user);
+    }
+    
+    // Other service methods...
+}

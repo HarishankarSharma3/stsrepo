@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Delete resource &apos;CRUD-API-Prioject-1&apos;" deleteContents="false" description="Delete resource &apos;CRUD-API-Prioject-1&apos;" element1="/CRUD-API-Prioject-1" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1744093528535"/>&#x0A;<refactoring comment="Rename resource &apos;springBootCrudProject-1&apos; to &apos;springBootCrudWithCollection&apos;" description="Rename resource &apos;springBootCrudProject-1&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/springBootCrudProject-1" name="springBootCrudWithCollection" stamp="1744143591517" updateReferences="true"/>
+</session>

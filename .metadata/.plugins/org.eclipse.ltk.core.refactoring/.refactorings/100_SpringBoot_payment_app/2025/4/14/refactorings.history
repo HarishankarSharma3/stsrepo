@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;100_SpringBoot_payment_app/src/main/resources/templates/Success.html&apos; to &apos;success.html&apos;" description="Rename resource &apos;Success.html&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="src/main/resources/templates/Success.html" name="success.html" stamp="1743556018508" updateReferences="true"/>
+</session>

@@ -1,0 +1,64 @@
+package CodewithHarry.Audit;
+@Aspect
+@Component
+public class AuditAspect {
+    @Autowired
+    private AuditLogRepository auditLogRepository;
+    
+    @Autowired
+    private UserService userService;
+    
+    @AfterReturning(pointcut = "execution(* com.office.filemanagement.controller.*.*(..)) && @annotation(auditable)", 
+                    returning = "result")
+    public void auditSuccessfulOperation(JoinPoint joinPoint, Auditable auditable, Object result) {
+        createAuditLog(joinPoint, auditable.action(), true, null);
+    }
+    
+    @AfterThrowing(pointcut = "execution(* com.office.filemanagement.controller.*.*(..)) && @annotation(auditable)", 
+                   throwing = "ex")
+    public void auditFailedOperation(JoinPoint joinPoint, Auditable auditable, Exception ex) {
+        createAuditLog(joinPoint, auditable.action(), false, ex.getMessage());
+    }
+    
+    private void createAuditLog(JoinPoint joinPoint, String action, boolean success, String errorMessage) {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
+        
+        User user = userService.getUserByUsername(username);
+        
+        AuditLog auditLog = new AuditLog();
+        auditLog.setUser(user);
+        auditLog.setAction(action);
+        auditLog.setSuccess(success);
+        auditLog.setErrorDetails(errorMessage);
+        auditLog.setIpAddress(getClientIP());
+        
+        // Get target entity info from method arguments
+        Arrays.stream(joinPoint.getArgs())
+              .filter(arg -> arg instanceof BaseEntity)
+              .findFirst()
+              .ifPresent(entity -> {
+                  BaseEntity baseEntity = (BaseEntity) entity;
+                  auditLog.setEntityType(entity.getClass().getSimpleName());
+                  auditLog.setEntityId(baseEntity.getId());
+              });
+        
+        auditLogRepository.save(auditLog);
+    }
+    
+    private String getClientIP() {
+        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
+                .getRequest();
+        String xfHeader = request.getHeader("X-Forwarded-For");
+        if (xfHeader == null) {
+            return request.getRemoteAddr();
+        }
+        return xfHeader.split(",")[0];
+    }
+}
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface Auditable {
+    String action();
+}

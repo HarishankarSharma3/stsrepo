@@ -1,0 +1,28 @@
+package Max.listTest;
+
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+
+public class ListExmpl {
+	
+	public static void main(String[] args) {
+		
+		List<String> lst = new ArrayList<String>();
+		lst.add("pankaj");
+		lst.add("raju");
+		lst.add("Sonu");
+		lst.add("modi");
+		lst.add("Rishu");
+		
+		Iterator<String> it = lst.iterator();
+		if(it.hasNext())
+		{
+			ListIterator<String> listIterator = lst.listIterator();
+		}
+		System.out.println(listIterator);
+		
+	}
+
+}

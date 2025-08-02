@@ -1,0 +1,21 @@
+package CodewithHarry.moduless;
+
+@Entity
+public class FileStatusHistory {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @ManyToOne
+    private OfficeFile file;
+    
+    private String previousStatus;
+    private String newStatus;
+    
+    @ManyToOne
+    private User changedBy;
+    
+    private LocalDateTime changedAt;
+    
+    // Getters and setters
+}

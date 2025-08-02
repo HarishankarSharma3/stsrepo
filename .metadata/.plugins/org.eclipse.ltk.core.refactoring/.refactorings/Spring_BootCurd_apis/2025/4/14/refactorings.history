@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy package &apos;com.codeWithharry.exception&apos; to &apos;CRUD-API-Prioject/src/main/java/CodewithHarry&apos;&#x0D;&#x0A;- Original project: &apos;Spring_BootCurd_apis&apos;&#x0D;&#x0A;- Destination element: &apos;CRUD-API-Prioject/src/main/java/CodewithHarry&apos;&#x0D;&#x0A;- Original element: &apos;Spring_BootCurd_apis/src/main/java/com.codeWithharry.exception&apos;" description="Copy package" destination="=CRUD-API-Prioject/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;CodewithHarry" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.codeWithharry.exception" flags="589830" fragments="1" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyPackages" stamp="1743791683808" version="1.0"/>
+</session>

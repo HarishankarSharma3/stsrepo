@@ -1,0 +1,9 @@
+package CodewithHarry.moduless;
+
+public enum EFileStatus {
+    DRAFT,
+    UNDER_REVIEW,
+    APPROVED,
+    REJECTED,
+    ARCHIVED
+}

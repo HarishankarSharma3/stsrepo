@@ -1,0 +1,37 @@
+package CodewithHarry.moduless;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "refresh_tokens")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class RefreshToken extends BaseEntity {
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", referencedColumnName = "id", nullable = false)
+    @NotNull(message = "User is mandatory")
+    private User user;
+
+    @NotBlank(message = "Token is mandatory")
+    @Column(unique = true)
+    private String token;
+
+    @NotNull(message = "Expiry date is mandatory")
+    private Instant expiryDate;
+
+    // Constructors
+    public RefreshToken() {
+    }
+
+    public RefreshToken(User user, String token, Instant expiryDate) {
+        this.user = user;
+        this.token = token;
+        this.expiryDate = expiryDate;
+    }
+
+    // Getters and setters
+    // ... (omitted for brevity)
+}

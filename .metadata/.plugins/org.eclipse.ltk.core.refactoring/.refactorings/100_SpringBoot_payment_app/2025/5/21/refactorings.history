@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Move package &apos;CodewithHarry.dto&apos; to &apos;Foundation-Trust/src/main/java/CodewithHarry.controller&apos;&#x0D;&#x0A;- Original project: &apos;100_SpringBoot_payment_app&apos;&#x0D;&#x0A;- Destination element: &apos;Foundation-Trust/src/main/java/CodewithHarry.controller&apos;&#x0D;&#x0A;- Original element: &apos;100_SpringBoot_payment_app/src/main/java/CodewithHarry.dto&apos;&#x0D;&#x0A;- Update references to refactored element" description="Move package" destination="=Foundation-Trust/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;CodewithHarry.controller" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;CodewithHarry.dto" flags="589830" fragments="1" id="org.eclipse.jdt.ui.move" policy="org.eclipse.jdt.ui.movePackages" stamp="1748036605874" version="1.0"/>
+</session>

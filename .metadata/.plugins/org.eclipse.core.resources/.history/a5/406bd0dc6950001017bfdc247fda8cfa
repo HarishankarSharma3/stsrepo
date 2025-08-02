@@ -1,0 +1,33 @@
+package CodewithHarry.moduless;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import java.time.Instant;
+
+@Entity
+@Table(name = "refresh_tokens")
+@Getter
+@Setter
+@NoArgsConstructor
+public class RefreshToken extends BaseEntity {
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", referencedColumnName = "id", nullable = false)
+    @NotNull(message = "User is mandatory")
+    private User user;
+
+    @NotBlank(message = "Token is mandatory")
+    @Column(unique = true)
+    private String token;
+
+    @NotNull(message = "Expiry date is mandatory")
+    private Instant expiryDate;
+
+    public RefreshToken(User user, String token, Instant expiryDate) {
+        this.user = user;
+        this.token = token;
+        this.expiryDate = expiryDate;
+    }
+}}

@@ -1,0 +1,60 @@
+package CodewithHarry.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import CodewithHarry.DTOs.FileRequest;
+import CodewithHarry.exception.ResourceNotFoundException;
+import CodewithHarry.moduless.EFileStatus;
+import CodewithHarry.moduless.FileStatusHistory;
+import CodewithHarry.moduless.OfficeFile;
+import CodewithHarry.moduless.User;
+import CodewithHarry.repo.OfficeFileRepository;
+import CodewithHarry.repo.UserRepository;
+import jakarta.transaction.Transactional;
+
+@Service
+public class FileService {
+    @Autowired
+    private OfficeFileRepository fileRepository;
+    
+    @Autowired
+    private UserRepository userRepository;
+    
+    @Autowired
+    private FileStatusHistoryRepository statusHistoryRepository;
+    
+    @Transactional
+    public OfficeFile createFile(FileRequest fileRequest, User creator) {
+        OfficeFile file = new OfficeFile();
+        file.setTitle(fileRequest.getTitle());
+        file.setStatus(EFileStatus.DRAFT);
+        file.setCreatedBy(creator);
+        
+        if (fileRequest.getAssignedToId() != null) {
+            User assignedTo = userRepository.findById(fileRequest.getAssignedToId())
+                    .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+            file.setAssignedTo(assignedTo);
+        }
+        
+        return fileRepository.save(file);
+    }
+    
+    @Transactional
+    public OfficeFile updateFileStatus(Long fileId, EFileStatus newStatus, User changer) {
+        OfficeFile file = fileRepository.findById(fileId)
+                .orElseThrow(() -> new ResourceNotFoundException("File not found"));
+        
+        FileStatusHistory history = new FileStatusHistory();
+        history.setFile(file);
+        history.setPreviousStatus(file.getStatus());
+        history.setNewStatus(newStatus);
+        history.setChangedBy(changer);
+        statusHistoryRepository.save(history);
+        
+        file.setStatus(newStatus);
+        return fileRepository.save(file);
+    }
+    
+    // Other service methods...
+}

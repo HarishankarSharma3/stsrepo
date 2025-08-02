@@ -1,0 +1,62 @@
+package CodewithHarry.moduless;
+
+import java.util.List;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+
+@Entity
+public class Department {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    private String name;
+    private String description;
+    
+    @OneToMany(mappedBy = "department")
+    private List<User> users;
+    
+    // Getters and setters
+}
+
+@Entity
+public class Role {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Enumerated(EnumType.STRING)
+    private RoleType name; // ADMIN, OFFICER, VIEWER
+    
+    // Getters and setters
+}
+
+public enum RoleType {
+    ADMIN, OFFICER, VIEWER
+}
+
+@Entity
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    private String username;
+    private String password;
+    private String email;
+    
+    @ManyToOne
+    private Department department;
+    
+    @ManyToOne
+    private Role role;
+    
+    // Getters and setters
+}

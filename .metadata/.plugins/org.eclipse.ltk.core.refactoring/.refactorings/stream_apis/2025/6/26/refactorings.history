@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;OccuranceString.java&apos; to &apos;stream_apis/src/codeWithHarry.stringOcc&apos;&#x0D;&#x0A;- Original project: &apos;stream_apis&apos;&#x0D;&#x0A;- Destination element: &apos;stream_apis/src/codeWithHarry.stringOcc&apos;&#x0D;&#x0A;- Original element: &apos;codeWithHarry.OccuranceString.java&apos;" description="Copy compilation unit" destination="/src&lt;codeWithHarry.stringOcc" element1="/src&lt;codeWithHarry{OccuranceString.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1750658888557" units="1" version="1.0"/>
+</session>

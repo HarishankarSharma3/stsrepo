@@ -1,0 +1,49 @@
+package CodewithHarry.moduless;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "office_files")
+public class OfficeFile extends BaseEntity {
+    @NotBlank(message = "Title is mandatory")
+    @Size(max = 255, message = "Title must be less than 255 characters")
+    private String title;
+
+    @NotBlank(message = "Status is mandatory")
+    private String status; // "Draft", "Under Review", "Approved", etc.
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "file_attachments", joinColumns = @JoinColumn(name = "file_id"))
+    @Column(name = "attachment_path")
+    private List<String> attachments = new ArrayList<>();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assigned_to_user_id")
+    private User assignedTo;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by_user_id", nullable = false)
+    @NotNull(message = "Creator must be specified")
+    private User createdBy;
+}
+
+

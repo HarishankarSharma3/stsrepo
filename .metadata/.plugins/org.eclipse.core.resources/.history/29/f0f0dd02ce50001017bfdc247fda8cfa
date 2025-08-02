@@ -1,0 +1,55 @@
+package CodewithHarry.moduless;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Table(name = "office_files")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class OfficeFile extends BaseEntity {
+    @NotBlank @Size(max = 255)
+    private String title;
+    
+    @Enumerated(EnumType.STRING)
+    private EFileStatus status = EFileStatus.DRAFT;
+    
+    @ElementCollection
+    @CollectionTable(name = "file_attachments", joinColumns = @JoinColumn(name = "file_id"))
+    @Column(name = "file_path")
+    private List<String> attachments = new ArrayList<>();
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "created_by")
+    private User createdBy;
+    
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "assigned_to")
+    private User assignedTo;
+    
+    @OneToMany(mappedBy = "file", cascade = CascadeType.ALL)
+    private List<Comment> comments = new ArrayList<>();
+    
+    @OneToMany(mappedBy = "file", cascade = CascadeType.ALL)
+    private List<FileStatusHistory> statusHistory = new ArrayList<>();
+}
+

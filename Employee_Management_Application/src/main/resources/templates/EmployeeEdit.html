@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Edit</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .container {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875em;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-control.error {
+            border-color: #dc3545;
+        }
+        
+        .form-control.success {
+            border-color: #28a745;
+        }
+        
+        .checkbox-group, .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        input[type="checkbox"], input[type="radio"] {
+            transform: scale(1.2);
+        }
+        
+        .icon {
+            margin-right: 10px;
+        }
+        
+        .alert {
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .field-valid {
+            border-color: #28a745 !important;
+        }
+        
+        .field-invalid {
+            border-color: #dc3545 !important;
+        }
+        
+        .readonly-field {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .readonly-field:focus {
+            background-color: #f8f9fa;
+            border-color: #ced4da;
+            box-shadow: none;
+        }
+        
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .checkbox-group, .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .form-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-success, .btn-secondary {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user-edit icon"></i>Employee Edit</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="employeeEditForm" th:action="@{/employee/update}" method="POST" th:object="${employee}" novalidate>
+                            
+                            <div class="form-group">
+                                <label for="rid"><i class="fas fa-id-badge icon"></i>Employee ID:</label>
+                                <input type="text" th:field="*{rid}" id="rid" class="form-control readonly-field" readonly/>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="name"><i class="fas fa-user icon"></i>Name:</label>
+                                <input type="text" th:field="*{name}" id="name" class="form-control" 
+                                       placeholder="Enter full name" required/>
+                                <div class="error-message" id="nameError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-venus-mars icon"></i>Gender:</label>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" th:field="*{gender}" id="male" value="Male" />
+                                        <label for="male">Male</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" th:field="*{gender}" id="female" value="Female" />
+                                        <label for="female">Female</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" th:field="*{gender}" id="other" value="Other" />
+                                        <label for="other">Other</label>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="genderError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="mobile"><i class="fas fa-phone icon"></i>Mobile Number:</label>
+                                <input type="tel" th:field="*{mobile}" id="mobile" class="form-control" 
+                                       placeholder="Enter 10-digit mobile number" required/>
+                                <div class="error-message" id="mobileError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="emailId"><i class="fas fa-envelope icon"></i>Email ID:</label>
+                                <input type="email" th:field="*{emailId}" id="emailId" class="form-control" 
+                                       placeholder="Enter email address" required/>
+                                <div class="error-message" id="emailIdError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password"><i class="fas fa-lock icon"></i>Password:</label>
+                                <input type="password" th:field="*{password}" id="password" class="form-control" 
+                                       placeholder="Enter password (min 8 characters)" required/>
+                                <div class="error-message" id="passwordError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-graduation-cap icon"></i>Education:</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" th:field="*{education}" id="baa" value="BAA" />
+                                        <label for="baa">BAA</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" th:field="*{education}" id="mca" value="MCA" />
+                                        <label for="mca">MCA</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" th:field="*{education}" id="btech" value="B.Tech" />
+                                        <label for="btech">B.Tech</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" th:field="*{education}" id="bca" value="BCA" />
+                                        <label for="bca">BCA</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" th:field="*{education}" id="macit" value="MAC IT" />
+                                        <label for="macit">MAC IT</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" th:field="*{education}" id="diploma" value="DIPLOMA" />
+                                        <label for="diploma">DIPLOMA</label>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="educationError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-language icon"></i>Languages:</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" th:field="*{language}" id="hindi" value="HINDI" />
+                                        <label for="hindi">Hindi</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" th:field="*{language}" id="english" value="ENGLISH" />
+                                        <label for="english">English</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" th:field="*{language}" id="bhojpuri" value="BHOJPURI" />
+                                        <label for="bhojpuri">Bhojpuri</label>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="languageError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="city"><i class="fas fa-city icon"></i>City:</label>
+                                <input type="text" th:field="*{city}" id="city" class="form-control" 
+                                       placeholder="Enter city" required/>
+                                <div class="error-message" id="cityError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="address"><i class="fas fa-home icon"></i>Address:</label>
+                                <textarea th:field="*{address}" id="address" class="form-control" rows="3" 
+                                          placeholder="Enter full address" required></textarea>
+                                <div class="error-message" id="addressError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="about"><i class="fas fa-info-circle icon"></i>About:</label>
+                                <textarea th:field="*{about}" id="about" class="form-control" rows="3" 
+                                          placeholder="Tell us about yourself"></textarea>
+                                <div class="error-message" id="aboutError"></div>
+                            </div>
+                            
+                            <div class="form-buttons">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-save"></i> Update Employee
+                                </button>
+                                <a href="/employee" class="btn btn-secondary btn-lg">
+                                    <i class="fas fa-arrow-left"></i> Cancel
+                                </a>
+                            </div>
+                        </form>
+                        
+                        <div th:if="${message}" th:text="${message}" class="alert alert-success mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Real-time validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('employeeEditForm');
+            const inputs = form.querySelectorAll('input:not([readonly]), textarea');
+            
+            // Add event listeners for real-time validation
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+                
+                input.addEventListener('input', function() {
+                    clearError(this);
+                });
+            });
+            
+            // Add event listeners for checkboxes and radio buttons
+            const checkboxes = form.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    validateCheckboxGroup(this);
+                });
+            });
+            
+            // Form submission validation
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // Validate all fields
+                inputs.forEach(input => {
+                    if (!validateField(input)) {
+                        isValid = false;
+                    }
+                });
+                
+                // Validate checkbox groups
+                if (!validateCheckboxGroup(document.querySelector('input[name="education"]'))) {
+                    isValid = false;
+                }
+                
+                if (!validateCheckboxGroup(document.querySelector('input[name="language"]'))) {
+                    isValid = false;
+                }
+                
+                if (!validateRadioGroup('gender')) {
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Show loading state
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Updating...';
+                    submitBtn.disabled = true;
+                    
+                    // Submit the form
+                    form.submit();
+                }
+            });
+        });
+        
+        function validateField(field) {
+            const value = field.value.trim();
+            const fieldName = field.name;
+            let isValid = true;
+            let errorMessage = '';
+            
+            // Clear previous error
+            clearError(field);
+            
+            switch(fieldName) {
+                case 'name':
+                    if (value === '') {
+                        errorMessage = 'Name is required';
+                        isValid = false;
+                    } else if (value.length < 2) {
+                        errorMessage = 'Name must be at least 2 characters long';
+                        isValid = false;
+                    } else if (!/^[a-zA-Z\s]+$/.test(value)) {
+                        errorMessage = 'Name can only contain letters and spaces';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'mobile':
+                    if (value === '') {
+                        errorMessage = 'Mobile number is required';
+                        isValid = false;
+                    } else if (!/^\d{10}$/.test(value)) {
+                        errorMessage = 'Mobile number must be exactly 10 digits';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'emailId':
+                    if (value === '') {
+                        errorMessage = 'Email is required';
+                        isValid = false;
+                    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                        errorMessage = 'Please enter a valid email address';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'password':
+                    if (value === '') {
+                        errorMessage = 'Password is required';
+                        isValid = false;
+                    } else if (value.length < 8) {
+                        errorMessage = 'Password must be at least 8 characters long';
+                        isValid = false;
+                    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(value)) {
+                        errorMessage = 'Password must contain at least one uppercase letter, one lowercase letter, and one number';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'city':
+                    if (value === '') {
+                        errorMessage = 'City is required';
+                        isValid = false;
+                    } else if (value.length < 2) {
+                        errorMessage = 'City name must be at least 2 characters long';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'address':
+                    if (value === '') {
+                        errorMessage = 'Address is required';
+                        isValid = false;
+                    } else if (value.length < 10) {
+                        errorMessage = 'Please enter a complete address (minimum 10 characters)';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'about':
+                    if (value !== '' && value.length < 10) {
+                        errorMessage = 'About section should be at least 10 characters if provided';
+                        isValid = false;
+                    }
+                    break;
+            }
+            
+            if (!isValid) {
+                showError(field, errorMessage);
+            } else {
+                showSuccess(field);
+            }
+            
+            return isValid;
+        }
+        
+        function validateCheckboxGroup(firstCheckbox) {
+            const name = firstCheckbox.name;
+            const checkboxes = document.querySelectorAll(`input[name="${name}"]`);
+            const checked = Array.from(checkboxes).some(cb => cb.checked);
+            
+            if (!checked) {
+                const errorDiv = document.getElementById(`${name}Error`);
+                errorDiv.textContent = `Please select at least one ${name}`;
+                errorDiv.style.display = 'block';
+                return false;
+            } else {
+                const errorDiv = document.getElementById(`${name}Error`);
+                errorDiv.style.display = 'none';
+                return true;
+            }
+        }
+        
+        function validateRadioGroup(name) {
+            const radios = document.querySelectorAll(`input[name="${name}"]`);
+            const checked = Array.from(radios).some(radio => radio.checked);
+            
+            if (!checked) {
+                const errorDiv = document.getElementById(`${name}Error`);
+                errorDiv.textContent = `Please select a ${name}`;
+                errorDiv.style.display = 'block';
+                return false;
+            } else {
+                const errorDiv = document.getElementById(`${name}Error`);
+                errorDiv.style.display = 'none';
+                return true;
+            }
+        }
+        
+        function showError(field, message) {
+            field.classList.add('field-invalid');
+            field.classList.remove('field-valid');
+            
+            const errorDiv = document.getElementById(`${field.name}Error`);
+            if (errorDiv) {
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+            }
+        }
+        
+        function showSuccess(field) {
+            field.classList.add('field-valid');
+            field.classList.remove('field-invalid');
+            
+            const errorDiv = document.getElementById(`${field.name}Error`);
+            if (errorDiv) {
+                errorDiv.style.display = 'none';
+            }
+        }
+        
+        function clearError(field) {
+            field.classList.remove('field-invalid');
+            
+            const errorDiv = document.getElementById(`${field.name}Error`);
+            if (errorDiv) {
+                errorDiv.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+<!-- 🎨 Visual Enhancements
+
+Modern gradient background - Consistent with your other pages
+Glassmorphism card design - Rounded corners, shadows, and backdrop blur
+Consistent color scheme - Purple gradient theme throughout
+Professional icons - FontAwesome icons for each field
+Responsive design - Mobile-friendly layout
+
+✅ Validation Features
+
+Real-time validation - Validates fields as users type/leave fields
+Visual feedback - Green borders for valid fields, red for invalid
+Error messages - Detailed error messages for each field
+Form submission validation - Prevents submission with invalid data
+Loading states - Shows "Updating..." when form is submitted
+
+🔍 Validation Rules
+
+Name: Required, minimum 2 characters, only letters and spaces
+Mobile: Required, exactly 10 digits
+Email: Required, valid email format
+Password: Required, minimum 8 characters, must contain uppercase, lowercase, and number
+City: Required, minimum 2 characters
+Address: Required, minimum 10 characters
+Education/Language: At least one selection required
+Gender: Required selection
+About: Optional, but if provided must be at least 10 characters
+
+🎯 Special Features
+
+Readonly ID field - Employee ID is styled as readonly with special styling
+Cancel button - Styled button to return to employee list
+Form buttons - Centered layout with proper spacing
+Mobile responsiveness - Stacked buttons and optimized layout on small screens -->

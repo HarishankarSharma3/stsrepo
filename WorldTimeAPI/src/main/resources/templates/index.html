@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Time API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #5a67d8, #6b46c1);
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            display: none;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .result-value {
+            color: #667eea;
+            font-weight: 500;
+            font-family: 'Courier New', monospace;
+        }
+
+        .error {
+            background: linear-gradient(135deg, #fee, #fdd);
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .popular-zones {
+            margin-top: 20px;
+        }
+
+        .zone-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .zone-btn {
+            padding: 8px 16px;
+            background: #e9ecef;
+            border: 1px solid #dee2e6;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .zone-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 World Time API</h1>
+        
+        <div class="input-group">
+            <label for="timezone">Enter Timezone (e.g., Asia/Kolkata, Europe/London):</label>
+            <input type="text" id="timezone" placeholder="Asia/Kolkata" value="Asia/Kolkata">
+        </div>
+
+        <div class="popular-zones">
+            <label>Popular Timezones:</label>
+            <div class="zone-buttons">
+                <span class="zone-btn" onclick="setTimezone('Asia/Kolkata')">🇮🇳 India</span>
+                <span class="zone-btn" onclick="setTimezone('America/New_York')">🇺🇸 New York</span>
+                <span class="zone-btn" onclick="setTimezone('Europe/London')">🇬🇧 London</span>
+                <span class="zone-btn" onclick="setTimezone('Asia/Tokyo')">🇯🇵 Tokyo</span>
+                <span class="zone-btn" onclick="setTimezone('Australia/Sydney')">🇦🇺 Sydney</span>
+                <span class="zone-btn" onclick="setTimezone('America/Los_Angeles')">🇺🇸 Los Angeles</span>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-primary" onclick="getTime()">Get Time</button>
+            <button class="btn-secondary" onclick="clearResult()">Clear</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Fetching time data...</p>
+        </div>
+
+        <div class="result-container" id="result"></div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:2000/api/time';
+
+        function setTimezone(zone) {
+            document.getElementById('timezone').value = zone;
+        }
+
+        async function getTime() {
+            const timezone = document.getElementById('timezone').value.trim();
+            if (!timezone) {
+                showError('Please enter a timezone (e.g., Asia/Kolkata, Europe/London)');
+                return;
+            }
+
+            // Validate timezone format
+            if (!timezone.includes('/')) {
+                showError('Please enter timezone in format: Region/City (e.g., Asia/Kolkata)');
+                return;
+            }
+
+            showLoading(true);
+            hideResult();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/${encodeURIComponent(timezone)}`);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult(data);
+                } else {
+                    const errorText = await response.text();
+                    let errorMessage;
+                    try {
+                        const errorData = JSON.parse(errorText);
+                        errorMessage = errorData.message || errorData || errorText;
+                    } catch {
+                        errorMessage = errorText || 'Failed to fetch time data';
+                    }
+                    showError(errorMessage);
+                }
+            } catch (error) {
+                showError('Error connecting to server. Make sure the Spring Boot application is running on port 2000.');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function showResult(data) {
+            const resultDiv = document.getElementById('result');
+            const datetime = new Date(data.datetime);
+            
+            resultDiv.innerHTML = `
+                <div class="result-item">
+                    <span class="result-label">🌍 Timezone:</span>
+                    <span class="result-value">${data.timezone}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">📅 Date & Time:</span>
+                    <span class="result-value">${datetime.toLocaleString()}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">🕐 Local Time:</span>
+                    <span class="result-value">${datetime.toLocaleTimeString()}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">📊 Unix Timestamp:</span>
+                    <span class="result-value">${data.unixtime}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">🌐 ISO String:</span>
+                    <span class="result-value">${data.datetime}</span>
+                </div>
+            `;
+            
+            resultDiv.className = 'result-container';
+            resultDiv.style.display = 'block';
+        }
+
+        function showError(message) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <div class="result-item">
+                    <span class="result-label">❌ Error:</span>
+                    <span class="result-value">${message}</span>
+                </div>
+            `;
+            resultDiv.className = 'result-container error';
+            resultDiv.style.display = 'block';
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function hideResult() {
+            document.getElementById('result').style.display = 'none';
+        }
+
+        function clearResult() {
+            hideResult();
+            document.getElementById('timezone').value = '';
+            document.getElementById('timezone').focus();
+        }
+
+        // Allow Enter key to trigger search
+        document.getElementById('timezone').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                getTime();
+            }
+        });
+
+        // Load default timezone on page load
+        window.onload = function() {
+            document.getElementById('timezone').focus();
+        };
+    </script>
+</body>
+</html>

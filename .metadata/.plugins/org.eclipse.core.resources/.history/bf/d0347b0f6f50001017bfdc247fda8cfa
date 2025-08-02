@@ -1,0 +1,5 @@
+package CodewithHarry.controller;
+
+public class AuthController {
+
+}

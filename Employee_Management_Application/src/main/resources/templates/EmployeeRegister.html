@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .container {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875em;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .form-control.error {
+            border-color: #dc3545;
+        }
+        
+        .form-control.success {
+            border-color: #28a745;
+        }
+        
+        .checkbox-group, .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        input[type="checkbox"], input[type="radio"] {
+            transform: scale(1.2);
+        }
+        
+        .icon {
+            margin-right: 10px;
+        }
+        
+        .alert {
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .field-valid {
+            border-color: #28a745 !important;
+        }
+        
+        .field-invalid {
+            border-color: #dc3545 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-user-plus icon"></i>Employee Registration</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="employeeForm" action="save" method="POST" novalidate>
+                            
+                            <div class="form-group">
+                                <label for="name"><i class="fas fa-user icon"></i>Name:</label>
+                                <input type="text" name="name" id="name" class="form-control" 
+                                       placeholder="Enter full name" required/>
+                                <div class="error-message" id="nameError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-venus-mars icon"></i>Gender:</label>
+                                <div class="radio-group">
+                                    <div class="radio-item">
+                                        <input type="radio" name="gender" id="male" value="Male" />
+                                        <label for="male">Male</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" name="gender" id="female" value="Female" />
+                                        <label for="female">Female</label>
+                                    </div>
+                                    <div class="radio-item">
+                                        <input type="radio" name="gender" id="other" value="Other" />
+                                        <label for="other">Other</label>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="genderError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="mobile"><i class="fas fa-phone icon"></i>Mobile Number:</label>
+                                <input type="tel" name="mobile" id="mobile" class="form-control" 
+                                       placeholder="Enter 10-digit mobile number" required/>
+                                <div class="error-message" id="mobileError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="emailId"><i class="fas fa-envelope icon"></i>Email ID:</label>
+                                <input type="email" name="emailId" id="emailId" class="form-control" 
+                                       placeholder="Enter email address" required/>
+                                <div class="error-message" id="emailError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password"><i class="fas fa-lock icon"></i>Password:</label>
+                                <input type="password" name="password" id="password" class="form-control" 
+                                       placeholder="Enter password (min 8 characters)" required/>
+                                <div class="error-message" id="passwordError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-graduation-cap icon"></i>Education:</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="education" id="baa" value="BAA" />
+                                        <label for="baa">BAA</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="education" id="mca" value="MCA" />
+                                        <label for="mca">MCA</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="education" id="btech" value="B.Tech" />
+                                        <label for="btech">B.Tech</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="education" id="bca" value="BCA" />
+                                        <label for="bca">BCA</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="education" id="macit" value="MAC IT" />
+                                        <label for="macit">MAC IT</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="education" id="diploma" value="DIPLOMA" />
+                                        <label for="diploma">DIPLOMA</label>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="educationError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label><i class="fas fa-language icon"></i>Languages:</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="language" id="hindi" value="HINDI" />
+                                        <label for="hindi">Hindi</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="language" id="english" value="ENGLISH" />
+                                        <label for="english">English</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" name="language" id="bhojpuri" value="BHOJPURI" />
+                                        <label for="bhojpuri">Bhojpuri</label>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="languageError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="city"><i class="fas fa-city icon"></i>City:</label>
+                                <input type="text" name="city" id="city" class="form-control" 
+                                       placeholder="Enter city" required/>
+                                <div class="error-message" id="cityError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="address"><i class="fas fa-home icon"></i>Address:</label>
+                                <textarea name="address" id="address" class="form-control" rows="3" 
+                                          placeholder="Enter full address" required></textarea>
+                                <div class="error-message" id="addressError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="about"><i class="fas fa-info-circle icon"></i>About:</label>
+                                <textarea name="about" id="about" class="form-control" rows="3" 
+                                          placeholder="Tell us about yourself"></textarea>
+                                <div class="error-message" id="aboutError"></div>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-user-plus"></i> Create Employee
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div th:if="${message}" th:text="${message}" class="alert alert-success mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Real-time validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('employeeForm');
+            const inputs = form.querySelectorAll('input, textarea');
+            
+            // Add event listeners for real-time validation
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+                
+                input.addEventListener('input', function() {
+                    clearError(this);
+                });
+            });
+            
+            // Add event listeners for checkboxes and radio buttons
+            const checkboxes = form.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    validateCheckboxGroup(this);
+                });
+            });
+            
+            // Form submission validation
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // Validate all fields
+                inputs.forEach(input => {
+                    if (!validateField(input)) {
+                        isValid = false;
+                    }
+                });
+                
+                // Validate checkbox groups
+                if (!validateCheckboxGroup(document.querySelector('input[name="education"]'))) {
+                    isValid = false;
+                }
+                
+                if (!validateCheckboxGroup(document.querySelector('input[name="language"]'))) {
+                    isValid = false;
+                }
+                
+                if (!validateRadioGroup('gender')) {
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Show loading state
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+                    submitBtn.disabled = true;
+                    
+                    // Submit the form
+                    form.submit();
+                }
+            });
+        });
+        
+        function validateField(field) {
+            const value = field.value.trim();
+            const fieldName = field.name;
+            let isValid = true;
+            let errorMessage = '';
+            
+            // Clear previous error
+            clearError(field);
+            
+            switch(fieldName) {
+                case 'name':
+                    if (value === '') {
+                        errorMessage = 'Name is required';
+                        isValid = false;
+                    } else if (value.length < 2) {
+                        errorMessage = 'Name must be at least 2 characters long';
+                        isValid = false;
+                    } else if (!/^[a-zA-Z\s]+$/.test(value)) {
+                        errorMessage = 'Name can only contain letters and spaces';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'mobile':
+                    if (value === '') {
+                        errorMessage = 'Mobile number is required';
+                        isValid = false;
+                    } else if (!/^\d{10}$/.test(value)) {
+                        errorMessage = 'Mobile number must be exactly 10 digits';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'emailId':
+                    if (value === '') {
+                        errorMessage = 'Email is required';
+                        isValid = false;
+                    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                        errorMessage = 'Please enter a valid email address';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'password':
+                    if (value === '') {
+                        errorMessage = 'Password is required';
+                        isValid = false;
+                    } else if (value.length < 8) {
+                        errorMessage = 'Password must be at least 8 characters long';
+                        isValid = false;
+                    } else if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(value)) {
+                        errorMessage = 'Password must contain at least one uppercase letter, one lowercase letter, and one number';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'city':
+                    if (value === '') {
+                        errorMessage = 'City is required';
+                        isValid = false;
+                    } else if (value.length < 2) {
+                        errorMessage = 'City name must be at least 2 characters long';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'address':
+                    if (value === '') {
+                        errorMessage = 'Address is required';
+                        isValid = false;
+                    } else if (value.length < 10) {
+                        errorMessage = 'Please enter a complete address (minimum 10 characters)';
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'about':
+                    if (value !== '' && value.length < 10) {
+                        errorMessage = 'About section should be at least 10 characters if provided';
+                        isValid = false;
+                    }
+                    break;
+            }
+            
+            if (!isValid) {
+                showError(field, errorMessage);
+            } else {
+                showSuccess(field);
+            }
+            
+            return isValid;
+        }
+        
+        function validateCheckboxGroup(firstCheckbox) {
+            const name = firstCheckbox.name;
+            const checkboxes = document.querySelectorAll(`input[name="${name}"]`);
+            const checked = Array.from(checkboxes).some(cb => cb.checked);
+            
+            if (!checked) {
+                const errorDiv = document.getElementById(`${name}Error`);
+                errorDiv.textContent = `Please select at least one ${name}`;
+                errorDiv.style.display = 'block';
+                return false;
+            } else {
+                const errorDiv = document.getElementById(`${name}Error`);
+                errorDiv.style.display = 'none';
+                return true;
+            }
+        }
+        
+        function validateRadioGroup(name) {
+            const radios = document.querySelectorAll(`input[name="${name}"]`);
+            const checked = Array.from(radios).some(radio => radio.checked);
+            
+            if (!checked) {
+                const errorDiv = document.getElementById(`${name}Error`);
+                errorDiv.textContent = `Please select a ${name}`;
+                errorDiv.style.display = 'block';
+                return false;
+            } else {
+                const errorDiv = document.getElementById(`${name}Error`);
+                errorDiv.style.display = 'none';
+                return true;
+            }
+        }
+        
+        function showError(field, message) {
+            field.classList.add('field-invalid');
+            field.classList.remove('field-valid');
+            
+            const errorDiv = document.getElementById(`${field.name}Error`);
+            if (errorDiv) {
+                errorDiv.textContent = message;
+                errorDiv.style.display = 'block';
+            }
+        }
+        
+        function showSuccess(field) {
+            field.classList.add('field-valid');
+            field.classList.remove('field-invalid');
+            
+            const errorDiv = document.getElementById(`${field.name}Error`);
+            if (errorDiv) {
+                errorDiv.style.display = 'none';
+            }
+        }
+        
+        function clearError(field) {
+            field.classList.remove('field-invalid');
+            
+            const errorDiv = document.getElementById(`${field.name}Error`);
+            if (errorDiv) {
+                errorDiv.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

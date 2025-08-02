@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Donate</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <input type="text" id="name" placeholder="Your Name">
+  <input type="email" id="email" placeholder="Your Email">
+  <button onclick="donate()">Donate ₹100</button>
+
+  <script>
+    function donate() {
+      fetch("/api/payment/create", {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({amount: 10000}) // ₹100 in paise
+      }).then(res => res.json()).then(data => {
+        const options = {
+          key: "rzp_test_nn8NGzpveGjDit",
+          amount: data.amount,
+          currency: data.currency,
+          name: "Support Fund",
+          description: "Donation",
+          order_id: data.id,
+          handler: function (response) {
+            fetch("/api/payment/verify", {
+              method: "POST",
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                amount: data.amount / 100,
+                paymentId: response.razorpay_payment_id
+              })
+            }).then(() => alert("Thank you for donating!"));
+          }
+        };
+        new Razorpay(options).open();
+      });
+    }
+  </script>
+</body>
+</html>

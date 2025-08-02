@@ -1,0 +1,36 @@
+package CodewithHarry.moduless;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "file_status_history")
+public class FileStatusHistory extends BaseEntity {
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "file_id", nullable = false)
+    @NotNull(message = "File is mandatory")
+    private OfficeFile file;
+
+    @NotBlank(message = "Previous status is mandatory")
+    private String previousStatus;
+
+    @NotBlank(message = "New status is mandatory")
+    private String newStatus;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "changed_by_user_id", nullable = false)
+    @NotNull(message = "User who changed status is mandatory")
+    private User changedBy;
+
+}
